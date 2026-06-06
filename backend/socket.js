@@ -12,24 +12,31 @@ export function initSocket(server) {
   });
 
   io.on("connection", (socket) => {
-  console.log("User connected:", socket.id);
+    console.log("User connected:", socket.id);
 
-  socket.on("register", ({ userId, role }) => {
-    if (!userId) return;
+    socket.on("register", ({ userId, role }) => {
+      if (!userId) return;
 
-    registerSocketUser(userId, socket.id);
+      registerSocketUser(userId, socket.id);
 
-    socket.join(userId);   // user room
-    socket.join(role);     // role room
+      socket.join(userId); // user room
+      socket.join(role);   // role room
 
-    console.log("Registered:", userId, role);
+      console.log("Registered:", userId, role);
+    });
+
+    // =========================
+    // REALTIME MESSAGE EVENT
+    // =========================
+    socket.on("sendMessage", (message) => {
+      io.to(message.receiverId).emit("newMessage", message);
+    });
+
+    socket.on("disconnect", () => {
+      unregisterSocket(socket.id);
+      console.log("User disconnected:", socket.id);
+    });
   });
-
-  socket.on("disconnect", () => {
-    unregisterSocket(socket.id);
-    console.log("User disconnected:", socket.id);
-  });
-});
 
   return io;
 }
@@ -59,12 +66,13 @@ export function unregisterSocket(socketId) {
 // Emit to specific user
 export function emitToUser(userId, event, data) {
   const socketId = users.get(userId);
+
   if (socketId && io) {
     io.to(socketId).emit(event, data);
   }
 }
 
-// Emit to role (room)
+// Emit to role
 export function emitToRole(role, event, data) {
   if (io) {
     io.to(role).emit(event, data);

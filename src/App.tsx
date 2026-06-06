@@ -9,13 +9,16 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
-import ResetPassword from "./pages/ResetPassword";
 
+import ResetPassword from "./pages/ResetPassword";
 import MediaDocuments from "@/pages/MediaDocuments";
+
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+
 import ProtectedRoute from "@/components/ProtectedRoute";
 import DashboardLayout from "@/components/DashboardLayout";
+
 import Settings from "./pages/Settings";
 
 // Pages
@@ -46,6 +49,9 @@ import FacultyAttendance from "./pages/faculty/FacultyAttendance";
 import FacultyAnalytics from "./pages/faculty/FacultyAnalytics";
 import FacultyAssignment from "@/pages/FacultyAssignment";
 
+// Messages
+import Messages from "./pages/Messages";
+
 const queryClient = new QueryClient();
 
 /* ================= ROLE ROUTE ================= */
@@ -59,12 +65,23 @@ const RoleRoute = ({
   const { user, loading } = useAuth();
 
   if (loading) return null;
-  if (!user) return <Navigate to="/login" replace />;
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
   if (!allowedRoles.includes(user.role)) {
-    if (user.role === "admin") return <Navigate to="/admin" replace />;
-    if (user.role === "faculty") return <Navigate to="/faculty" replace />;
-    if (user.role === "student") return <Navigate to="/student" replace />;
+    if (user.role === "admin") {
+      return <Navigate to="/admin" replace />;
+    }
+
+    if (user.role === "faculty") {
+      return <Navigate to="/faculty" replace />;
+    }
+
+    if (user.role === "student") {
+      return <Navigate to="/student" replace />;
+    }
   }
 
   return <>{children}</>;
@@ -80,9 +97,13 @@ const LoginRoute = () => {
   if (user) {
     let target = "/login";
 
-    if (user.role === "admin") target = "/admin";
-    else if (user.role === "faculty") target = "/faculty";
-    else if (user.role === "student") target = "/student";
+    if (user.role === "admin") {
+      target = "/admin";
+    } else if (user.role === "faculty") {
+      target = "/faculty";
+    } else if (user.role === "student") {
+      target = "/student";
+    }
 
     if (location.pathname !== target) {
       return <Navigate to={target} replace />;
@@ -100,20 +121,27 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
+
           <BrowserRouter>
             <Routes>
-<Route path="/reset-password" element={<ResetPassword />} />
+
               {/* AUTH */}
               <Route path="/login" element={<LoginRoute />} />
               <Route path="/verify-otp" element={<VerifyOtp />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/set-password/:token" element={<SetPassword />} />
 
               {/* ROOT */}
               <Route path="/" element={<LoginRoute />} />
 
+              {/* FACULTY ATTENDANCE */}
+              <Route
+                path="/faculty/events/:eventId/attendance"
+                element={<FacultyAttendance />}
+              />
 
-<Route path="/faculty/events/:eventId/attendance" element={<FacultyAttendance />} />
               {/* ================= ADMIN ================= */}
+
               <Route
                 path="/admin"
                 element={
@@ -205,7 +233,22 @@ const App = () => (
                 }
               />
 
+              {/* ADMIN MESSAGES */}
+              <Route
+                path="/admin/messages"
+                element={
+                  <ProtectedRoute>
+                    <RoleRoute allowedRoles={["admin"]}>
+                      <DashboardLayout>
+                        <Messages />
+                      </DashboardLayout>
+                    </RoleRoute>
+                  </ProtectedRoute>
+                }
+              />
+
               {/* ================= FACULTY ================= */}
+
               <Route
                 path="/faculty"
                 element={
@@ -284,7 +327,22 @@ const App = () => (
                 }
               />
 
+              {/* FACULTY MESSAGES */}
+              <Route
+                path="/faculty/messages"
+                element={
+                  <ProtectedRoute>
+                    <RoleRoute allowedRoles={["faculty"]}>
+                      <DashboardLayout>
+                        <Messages />
+                      </DashboardLayout>
+                    </RoleRoute>
+                  </ProtectedRoute>
+                }
+              />
+
               {/* ================= STUDENT ================= */}
+
               <Route
                 path="/student"
                 element={
@@ -357,6 +415,20 @@ const App = () => (
                     <RoleRoute allowedRoles={["student"]}>
                       <DashboardLayout>
                         <StudentNotifications />
+                      </DashboardLayout>
+                    </RoleRoute>
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* STUDENT MESSAGES */}
+              <Route
+                path="/student/messages"
+                element={
+                  <ProtectedRoute>
+                    <RoleRoute allowedRoles={["student"]}>
+                      <DashboardLayout>
+                        <Messages />
                       </DashboardLayout>
                     </RoleRoute>
                   </ProtectedRoute>

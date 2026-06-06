@@ -21,7 +21,7 @@ import cron from "node-cron";
 import Event from "./models/Event.js";
 import EventRegistration from "./models/EventRegistration.js";
 import userRoutes from "./routes/user.js";
-
+import messageRoutes from "./routes/messages.js";
 
 
 import path from "path";
@@ -34,8 +34,10 @@ const app = express();
 const server = http.createServer(app);
 
 const allowedOrigins = [
-  process.env.FRONTEND_URL || "http://localhost:8080",
+  "http://localhost:8080",
   "http://127.0.0.1:8080",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
 ];
 
 const io = new Server(server, {
@@ -100,7 +102,7 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/proofs", proofRoutes);
 app.use("/api/feedback", feedbackRoutes);
-
+app.use("/api/messages", messageRoutes);
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ message: err.message || "Internal server error" });

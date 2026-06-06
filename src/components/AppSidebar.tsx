@@ -37,7 +37,8 @@ const adminNav = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
   { title: "Clubs", url: "/admin/clubs", icon: Users },
   { title: "Events", url: "/admin/events", icon: CalendarDays },
-  { title: "Faculty", url: "/admin/faculty-assignment", icon: GraduationCap }, // ✅ FIXED
+  { title: "Faculty", url: "/admin/faculty-assignment", icon: GraduationCap },
+  { title: "Messages", url: "/admin/messages", icon: MessageSquare },
   { title: "Reports", url: "/admin/reports", icon: FileText },
   { title: "Settings", url: "/admin/settings", icon: Settings },
 ];
@@ -45,6 +46,7 @@ const adminNav = [
 const studentNav = [
   { title: "Events", url: "/student/events", icon: CalendarDays },
   { title: "Clubs", url: "/student/clubs", icon: Users },
+  { title: "Messages", url: "/student/messages", icon: MessageSquare },
   { title: "My Registrations", url: "/student/registrations", icon: ClipboardList },
   { title: "Notifications", url: "/student/notifications", icon: Bell },
   { title: "Profile", url: "/student/profile", icon: GraduationCap },
@@ -53,6 +55,7 @@ const studentNav = [
 const facultyNav = [
   { title: "Dashboard", url: "/faculty", icon: LayoutDashboard },
   { title: "Events", url: "/faculty/events", icon: CalendarDays },
+  { title: "Messages", url: "/faculty/messages", icon: MessageSquare },
   { title: "Attendance", url: "/faculty/attendance", icon: ClipboardList },
   { title: "Analytics", url: "/faculty/analytics", icon: BarChart3 },
   { title: "Members", url: "/faculty/members", icon: Users },
